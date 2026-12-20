@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SKIPQ — Campus Pre-Order &amp; Self-Pickup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="Style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Global Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <span class="toast-dot"></span>
+      <span id="toast-msg">Added to tray</span>
+    </div>
+
+    <!-- Onboarding / App Guide Overlay -->
+    <section class="onboarding active" id="onboarding" aria-label="App Guide">
+      <div class="onb-top">
+        <div class="wordmark-wrap">
+          <span class="wordmark-shadow" aria-hidden="true">SKIPQ</span>
+          <span class="wordmark">SKIP<span>Q</span></span>
+        </div>
+        <button type="button" class="skip-link" id="skip-guide-btn">Skip Guide</button>
+      </div>
+
+      <div class="onb-slides-wrap">
+        <div class="onb-slide active" data-slide="0">
+          <div class="onb-pill-row">
+            <span class="onb-tag">30-MIN BREAK · ZERO QUEUE</span>
+            <span class="onb-mode-tag">SELF-PICKUP ONLY</span>
+          </div>
+          <h1>Pre-order.<br />Pick up hot.<br /><span>Skip the queue.</span></h1>
+          <p>Built for busy students and campus staff. Order ahead from your desk and walk up to Counter B only when your tray is ready.</p>
+          <div class="stat-strip">
+            <div><strong>80%</strong><span>Faster Pickup</span></div>
+            <div><strong>&#8369;0</strong><span>Queue Fee</span></div>
+            <div><strong>Counter B</strong><span>Express Lane</span></div>
+          </div>
+        </div>
+
+        <div class="onb-slide" data-slide="1">
+          <div class="onb-pill-row">
+            <span class="onb-tag">HOW IT WORKS · 01</span>
+          </div>
+          <h1>Customize your<br /><span>campus tray.</span></h1>
+          <p>Browse Rice Meals, Snacks, Drinks, and Combos. Tap any dish to pick portions, add-ons, or leave kitchen notes before checkout.</p>
+          <div class="guide-card">
+            <div class="guide-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            </div>
+            <div>
+              <strong>Real-time prep times</strong>
+              <p>See stall prep estimates, ratings, and popular picks at a glance.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="onb-slide" data-slide="2">
+          <div class="onb-pill-row">
+            <span class="onb-tag">HOW IT WORKS · 02</span>
+          </div>
+          <h1>Reserve your<br /><span>5-min window.</span></h1>
+          <p>Pick a lunch slot between classes and pay cashlessly. SkipQ has <strong>no delivery</strong>—every order is prepared fresh for express Counter B pickup.</p>
+          <div class="guide-card">
+            <div class="guide-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <strong>Time-slotted kitchen pacing</strong>
+              <p>Slots prevent counter crowding so your food stays hot, not waiting.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="onb-slide" data-slide="3">
+          <div class="onb-pill-row">
+            <span class="onb-tag">HOW IT WORKS · 03</span>
+          </div>
+          <h1>Track live &amp;<br /><span>flash your QR.</span></h1>
+          <p>Follow your order from Confirmed to Preparing to Ready. When pinged, head to Counter B, show your QR pass, and grab your meal.</p>
+          <div class="guide-card">
+            <div class="guide-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM17 17h4v4h-4zM14 20h3"/></svg>
+            </div>
+            <div>
+              <strong>Counter B express verification</strong>
+              <p>Instant QR &amp; PIN scan gets you back to break in under 15 seconds.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="onb-footer">
+        <button type="button" class="btn-ghost-sm" id="onb-prev-btn" style="visibility: hidden;">&larr; Back</button>
+        <div class="dots" id="onb-dots">
+          <span class="dot active"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+        <button type="button" class="btn btn-accent" id="onb-next-btn">Next &rarr;</button>
+      </div>
+    </section>
+
+    <!-- Screen 1: Home & Menu -->
+    <main class="screen" id="screen-home">
+      <header class="app-header">
+        <div class="brand-inline">
+          <span class="logo">SKIP<span>Q</span></span>
+          <button type="button" class="guide-btn" id="open-guide-btn" aria-label="Open App Guide">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            Guide
+          </button>
+        </div>
+        <div class="location-pill">
+          <span class="status-dot"></span>
+          <span>Counter B · Self-Pickup</span>
+        </div>
+      </header>
+
+      <div class="hero-card">
+        <div class="hero-top-row">
+          <span class="hero-kicker">UNIVERSITY CAFETERIA · PICKUP ONLY</span>
+          <span class="hero-eta-chip">~6m avg prep</span>
+        </div>
+        <h1>Order before the rush.</h1>
+        <p>Reserve a 5-min pickup window and walk straight to Counter B when your tray is hot.</p>
+      </div>
+
+      <div class="search-wrap">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" id="search-input" placeholder="Search dishes, stalls, or drinks..." aria-label="Search dishes or stalls" />
+        <button type="button" class="search-clear hidden" id="search-clear-btn" aria-label="Clear search">&times;</button>
+      </div>
+
+      <div class="categories" id="category-pills" role="tablist" aria-label="Menu Categories">
+        <button type="button" class="cat-pill active" data-cat="All">All</button>
+        <button type="button" class="cat-pill" data-cat="Rice Meals">Rice Meals</button>
+        <button type="button" class="cat-pill" data-cat="Combos">Combos</button>
+        <button type="button" class="cat-pill" data-cat="Snacks">Snacks</button>
+        <button type="button" class="cat-pill" data-cat="Drinks">Drinks</button>
+      </div>
+
+      <div class="section-row">
+        <div>
+          <h2>Campus Stalls</h2>
+          <p class="section-sub">Tap any dish to customize or quick-add</p>
+        </div>
+        <span class="count-badge" id="menu-count">8 items</span>
+      </div>
+
+      <section class="menu-list" id="menu-list" aria-label="Cafeteria Menu"></section>
+    </main>
+
+    <!-- Screen 2: Tray & Schedule Pickup -->
+    <section class="screen" id="screen-schedule">
+      <header class="sub-header">
+        <button type="button" class="back-btn" data-nav="home" aria-label="Back to menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div>
+          <span class="eyebrow">Checkout · Self-Pickup</span>
+          <h1>Tray &amp; Pickup Slot</h1>
+        </div>
+        <button type="button" class="text-link-danger" id="clear-tray-btn">Clear</button>
+      </header>
+
+      <!-- Editable Tray Items -->
+      <div class="card">
+        <div class="card-row">
+          <span class="label">Your Tray (<span id="schedule-item-count">0</span>)</span>
+          <button type="button" class="text-link" data-nav="home">+ Add More</button>
+        </div>
+        <div class="tray-list" id="tray-list"></div>
+      </div>
+
+      <!-- Pickup Mode Banner (Explicitly No Delivery) -->
+      <div class="card pickup-info-card">
+        <div class="pickup-info-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <div>
+          <div class="pickup-info-title">
+            <strong>University Cafeteria · Counter B</strong>
+            <span class="badge-pickup">PICKUP ONLY</span>
+          </div>
+          <p class="muted">No delivery service. Present your QR pass at the dedicated SkipQ express counter.</p>
+        </div>
+      </div>
+
+      <!-- Pickup Windows -->
+      <div class="section-block">
+        <div class="block-head">
+          <h2>Choose 5-Min Pickup Window</h2>
+          <span class="muted-sm">Today · Lunch</span>
+        </div>
+        <div class="slot-grid" id="slot-grid">
+          <button type="button" class="slot-btn" data-slot="12:00 PM – 12:05 PM">
+            <div class="slot-top"><strong>12:00 PM</strong><span class="slot-tag fast">Filling Fast</span></div>
+            <span>12:00 – 12:05</span>
+          </button>
+          <button type="button" class="slot-btn active" data-slot="12:15 PM – 12:20 PM">
+            <div class="slot-top"><strong>12:15 PM</strong><span class="slot-tag rec">Best</span></div>
+            <span>12:15 – 12:20</span>
+          </button>
+          <button type="button" class="slot-btn" data-slot="12:30 PM – 12:35 PM">
+            <div class="slot-top"><strong>12:30 PM</strong><span class="slot-tag">Open</span></div>
+            <span>12:30 – 12:35</span>
+          </button>
+          <button type="button" class="slot-btn" data-slot="12:45 PM – 12:50 PM">
+            <div class="slot-top"><strong>12:45 PM</strong><span class="slot-tag">Open</span></div>
+            <span>12:45 – 12:50</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Payment Method -->
+      <div class="section-block">
+        <h2>Cashless Payment</h2>
+        <div class="pay-grid" id="pay-grid">
+          <button type="button" class="pay-pill active" data-pay="GCash">
+            <strong>GCash</strong>
+            <span>Instant</span>
+          </button>
+          <button type="button" class="pay-pill" data-pay="Maya">
+            <strong>Maya</strong>
+            <span>Instant</span>
+          </button>
+          <button type="button" class="pay-pill" data-pay="Campus ID">
+            <strong>Campus ID</strong>
+            <span>&#8369;540 bal</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Campus Perk & Kitchen Note -->
+      <div class="card voucher-row">
+        <div>
+          <strong>Campus Pilot Perk</strong>
+          <p class="muted">Apply &#8369;15 student discount on orders &#8369;100+</p>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="perk-toggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="section-block">
+        <h2>Kitchen Note <span class="optional-tag">(Optional)</span></h2>
+        <input type="text" class="note-input" id="kitchen-note" placeholder="e.g. Less rice, utensils included, extra chili..." maxlength="80" />
+      </div>
+
+      <!-- Order Summary -->
+      <div class="card checkout-box">
+        <div class="summary-line">
+          <span>Subtotal</span>
+          <strong id="checkout-subtotal">&#8369;0</strong>
+        </div>
+        <div class="summary-line" id="discount-line" style="display: none;">
+          <span>Campus Pilot Perk</span>
+          <strong class="free-text" id="checkout-discount">-&#8369;15</strong>
+        </div>
+        <div class="summary-line">
+          <span>Queue &amp; Pickup Fee</span>
+          <strong class="free-text">FREE</strong>
+        </div>
+        <div class="summary-line total">
+          <span>Total to Pay</span>
+          <strong id="checkout-total">&#8369;0</strong>
+        </div>
+        <button type="button" class="btn btn-accent btn-full" id="place-order-btn">
+          Confirm Self-Pickup Order
+        </button>
+      </div>
+    </section>
+
+    <!-- Screen 3: Live Order Status -->
+    <section class="screen" id="screen-orders">
+      <header class="sub-header">
+        <div>
+          <span class="eyebrow">Live Kitchen Tracking</span>
+          <h1 id="order-id-title">No Active Order</h1>
+        </div>
+        <span class="live-badge hidden" id="live-status-badge">Confirmed</span>
+      </header>
+
+      <!-- Empty Orders State -->
+      <div class="empty-orders card" id="orders-empty">
+        <div class="empty-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <strong>No active pickup right now</strong>
+        <p class="muted">Pre-order from the cafeteria menu and track your meal live until Counter B pickup.</p>
+        <button type="button" class="btn btn-accent" data-nav="home">Browse Campus Stalls</button>
+      </div>
+
+      <!-- Active Order Tracker -->
+      <div class="active-order-wrap hidden" id="orders-active">
+        <div class="card dark-card">
+          <div class="dark-card-top">
+            <div>
+              <span class="label-light">Counter B Pickup Window</span>
+              <p class="pickup-window" id="status-window">12:15 PM – 12:20 PM</p>
+            </div>
+            <span class="pay-badge-light" id="status-pay-badge">GCash · Paid</span>
+          </div>
+          <p class="eta-light" id="status-eta">Kitchen received your order</p>
+          <div class="progress-track">
+            <div class="progress-fill" id="order-progress-fill" style="width: 33%;"></div>
+          </div>
+        </div>
+
+        <div class="timeline" id="status-list">
+          <div class="timeline-item active current" data-step="0">
+            <div class="t-dot"></div>
+            <div>
+              <strong>1. Order Confirmed</strong>
+              <span>Digital ticket sent to cafeteria stalls</span>
+            </div>
+          </div>
+          <div class="timeline-item" data-step="1">
+            <div class="t-dot"></div>
+            <div>
+              <strong>2. Preparing Fresh</strong>
+              <span>Kitchen is cooking &amp; packing your tray</span>
+            </div>
+          </div>
+          <div class="timeline-item" data-step="2">
+            <div class="t-dot"></div>
+            <div>
+              <strong>3. Ready at Counter B</strong>
+              <span>Skip the line and flash your QR pass</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-row">
+            <span class="label">Order Summary</span>
+            <strong class="order-total-sm" id="status-total">&#8369;0</strong>
+          </div>
+          <p class="order-summary-sm" id="status-items-text">—</p>
+          <p class="muted-note hidden" id="status-note-text"></p>
+        </div>
+
+        <div class="order-actions">
+          <button type="button" class="btn btn-accent btn-full" id="advance-status-btn">
+            Simulate Kitchen Progress &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 4: Pickup Pass -->
+    <section class="screen" id="screen-pickup">
+      <header class="sub-header">
+        <div>
+          <span class="eyebrow">Express Lane</span>
+          <h1>Counter B Pass</h1>
+        </div>
+      </header>
+
+      <!-- Empty / Waiting Pass State -->
+      <div class="empty-orders card" id="pickup-empty">
+        <div class="empty-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM17 17h4v4h-4zM14 20h3"/></svg>
+        </div>
+        <strong id="pickup-empty-title">No pickup pass yet</strong>
+        <p class="muted" id="pickup-empty-desc">Place a pre-order to unlock your express Counter B QR code and PIN.</p>
+        <button type="button" class="btn btn-dark" id="pickup-empty-cta" data-nav="home">Go to Menu</button>
+      </div>
+
+      <!-- Active Pass -->
+      <div class="active-pass-wrap hidden" id="pickup-active">
+        <div class="ready-banner" id="ready-banner">
+          <div class="ready-dot"></div>
+          <div>
+            <strong id="ready-banner-title">Your order is Ready!</strong>
+            <p id="ready-banner-sub">Head to SkipQ Counter B — bypass the regular line.</p>
+          </div>
+        </div>
+
+        <div class="ticket-card">
+          <div class="ticket-head">
+            <span class="eyebrow">SKIPQ SELF-PICKUP PASS</span>
+            <h2 id="pass-order-id">Order #SQ-204</h2>
+            <span class="ticket-slot" id="pass-slot">12:15 PM – 12:20 PM · Counter B</span>
+          </div>
+
+          <div class="ticket-cut"></div>
+
+          <div class="qr-wrap">
+            <div class="qr-box" aria-label="Pickup QR Code">
+              <svg viewBox="0 0 100 100" width="148" height="148" fill="currentColor">
+                <rect x="4" y="4" width="28" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
+                <rect x="13" y="13" width="10" height="10" rx="1"/>
+                <rect x="68" y="4" width="28" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
+                <rect x="77" y="13" width="10" height="10" rx="1"/>
+                <rect x="4" y="68" width="28" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
+                <rect x="13" y="77" width="10" height="10" rx="1"/>
+                <rect x="42" y="8" width="8" height="8"/>
+                <rect x="52" y="16" width="8" height="16"/>
+                <rect x="42" y="28" width="8" height="8"/>
+                <rect x="8" y="44" width="16" height="8"/>
+                <rect x="28" y="44" width="8" height="16"/>
+                <rect x="44" y="44" width="12" height="12" rx="2"/>
+                <rect x="64" y="44" width="16" height="8"/>
+                <rect x="84" y="44" width="10" height="16"/>
+                <rect x="44" y="64" width="8" height="16"/>
+                <rect x="56" y="72" width="16" height="8"/>
+                <rect x="76" y="68" width="16" height="16" rx="2"/>
+                <rect x="56" y="88" width="36" height="8"/>
+                <rect x="42" y="88" width="8" height="8"/>
+              </svg>
+            </div>
+            <div class="pin-badge">
+              <span>COUNTER B PIN</span>
+              <strong id="pass-pin">204-B</strong>
+            </div>
+          </div>
+
+          <div class="ticket-foot">
+            <span id="pass-items">Chicken Teriyaki Bowl</span>
+            <span class="ticket-paid" id="pass-paid">PAID · GCash</span>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-dark btn-full" id="picked-up-btn">
+          Confirm Picked Up at Counter B
+        </button>
+      </div>
+    </section>
+
+    <!-- Screen 5: Profile -->
+    <section class="screen" id="screen-profile">
+      <header class="sub-header">
+        <div>
+          <span class="eyebrow">Account</span>
+          <h1>Profile</h1>
+        </div>
+      </header>
+
+      <div class="card profile-row">
+        <div class="avatar">JJ</div>
+        <div class="profile-meta">
+          <strong>Jomer Jay P. Cenabre</strong>
+          <p class="muted">Student · SkipQ Pilot Campus</p>
+        </div>
+        <span class="campus-badge">PILOT</span>
+      </div>
+
+      <div class="stats-grid">
+        <div class="card stat-tile">
+          <strong id="stat-orders">12</strong>
+          <span>Pre-Orders</span>
+        </div>
+        <div class="card stat-tile">
+          <strong id="stat-saved">~95m</strong>
+          <span>Queue Saved</span>
+        </div>
+        <div class="card stat-tile">
+          <strong id="stat-points">240</strong>
+          <span>SkipQ Pts</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-row">
+          <span class="label">Pickup Preferences</span>
+          <span class="badge-pickup">NO DELIVERY</span>
+        </div>
+        <div class="pref-row">
+          <div>
+            <strong>Default Pickup Counter</strong>
+            <p class="muted">University Cafeteria · Counter B</p>
+          </div>
+        </div>
+        <div class="pref-row border-top">
+          <div>
+            <strong>Ready Alert Ping</strong>
+            <p class="muted">Notify when kitchen marks order Ready</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="alerts-toggle" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-row">
+          <span class="label">Recent Counter B Pickups</span>
+          <span class="muted-sm" id="history-count">2 orders</span>
+        </div>
+        <div class="recent-list" id="recent-list"></div>
+      </div>
+
+      <button type="button" class="btn btn-outline btn-full" id="replay-guide-btn">
+        Replay App Guide
+      </button>
+    </section>
+
+    <!-- Item Customization Bottom Sheet Modal -->
+    <div class="sheet-backdrop" id="item-sheet-backdrop" aria-hidden="true">
+      <div class="item-sheet" id="item-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+        <div class="sheet-handle"></div>
+        <button type="button" class="sheet-close" id="sheet-close-btn" aria-label="Close">&times;</button>
+
+        <div class="sheet-header">
+          <div class="sheet-thumb" id="sheet-icon">🍱</div>
+          <div>
+            <span class="sheet-stall" id="sheet-stall">Stall 3 · 8–10 min prep</span>
+            <h2 id="sheet-title">Chicken Teriyaki Bowl</h2>
+            <div class="sheet-meta-row">
+              <span class="rating" id="sheet-rating">★ 4.9</span>
+              <span class="sheet-cal" id="sheet-cal">540 kcal</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="sheet-desc" id="sheet-desc"></p>
+
+        <div class="sheet-section" id="sheet-addons-section">
+          <h3>Optional Add-ons</h3>
+          <div class="addons-list" id="sheet-addons-list"></div>
+        </div>
+
+        <div class="sheet-section">
+          <h3>Special Request</h3>
+          <input type="text" class="note-input" id="sheet-note" placeholder="e.g. No sesame seeds, sauce on side..." maxlength="60" />
+        </div>
+
+        <div class="sheet-footer">
+          <div class="sheet-qty">
+            <button type="button" id="sheet-dec" aria-label="Decrease">&minus;</button>
+            <span id="sheet-qty-val">1</span>
+            <button type="button" id="sheet-inc" aria-label="Increase">+</button>
+          </div>
+          <button type="button" class="btn btn-accent sheet-add-btn" id="sheet-add-btn">
+            Add to Tray · &#8369;125
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Cart Bar -->
+    <div class="cart-bar hidden" id="cart-bar">
+      <div class="cart-bar-info">
+        <strong id="cart-count">0 items</strong>
+        <span id="cart-total">&#8369;0 · Self-Pickup</span>
+      </div>
+      <button type="button" class="btn btn-accent btn-sm" id="go-schedule-btn">Review Tray &rarr;</button>
+    </div>
+
+    <!-- Bottom Tab Bar -->
+    <nav class="tab-bar" aria-label="App Navigation">
+      <button type="button" class="tab-btn active" data-tab="home">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Menu</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="orders">
+        <div class="tab-icon-wrap">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span class="tab-badge hidden" id="orders-badge"></span>
+        </div>
+        <span>Orders</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="pickup">
+        <div class="tab-icon-wrap">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM17 17h4v4h-4zM14 20h3"/></svg>
+          <span class="tab-badge ready hidden" id="pickup-badge"></span>
+        </div>
+        <span>Pass</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="profile">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="Function.js"></script>
+</body>
+</html>
